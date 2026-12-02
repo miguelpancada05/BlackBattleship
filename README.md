@@ -5,3 +5,30 @@
 * **122650** — Miguel Pancada
 * **122652** — Gonçalo Gonçalves
 * **129787** — António Contente
+
+
+
+## Product Backlog (Scrum User Stories)
+
+1. **US1 — Definir nickname de jogador:** Como jogador, quero introduzir ou alterar o meu nome de utilizador (nickname) na página principal, para ser identificado pelos adversários durante as partidas.
+2. **US2 — Jogar contra um robot:** Como jogador, quero iniciar uma partida de Batalha Naval contra a inteligência artificial (robot), para treinar ou jogar sozinho sem esperar por outros utilizadores.
+3. **US3 — Jogar online com adversário aleatório:** Como jogador, quero procurar uma partida rápida contra um adversário online aleatório, para competir em tempo real.
+4. **US4 — Criar sala privada e partilhar link:** Como jogador, quero criar uma sala privada e copiar o link de convite, para jogar diretamente contra um amigo.
+5. **US5 — Consultar as regras do jogo:** Como jogador, quero abrir a secção de regras e instruções do jogo na página da Batalha Naval, para compreender o tamanho da grelha, a frota e as condições de vitória.
+6. **US6 — Posicionar navios manualmente na grelha:** Como jogador, quero arrastar ou colocar os meus navios nas células da grelha durante a fase de preparação, para definir a minha estratégia defensiva.
+7. **US7 — Rodar orientação dos navios:** Como jogador, quero rodar um navio entre a posição horizontal e vertical antes ou durante o posicionamento, para ajustar a disposição da frota no tabuleiro.
+8. **US8 — Posicionar frota aleatoriamente:** Como jogador, quero clicar no botão de posicionamento aleatório, para distribuir automaticamente todos os navios na grelha antes de iniciar o jogo.
+9. **US9 — Confirmar frota e iniciar combate:** Como jogador, quero confirmar a disposição final dos meus navios, para dar início à fase de disparos da partida.
+10. **US10 — Efetuar disparo no tabuleiro adversário:** Como jogador, quero clicar numa célula do tabuleiro do adversário no meu turno, para disparar e verificar se acertei num navio ou na água.
+11. **US11 — Visualizar estado de navio afundado:** Como jogador, quero ver uma indicação visual quando todas as células de um navio adversário são atingidas, para saber que esse navio foi afundado.
+12. **US12 — Enviar mensagens ou emojis no chat da partida:** Como jogador, quero enviar mensagens rápidas ou reações no chat durante o jogo, para comunicar com o meu adversário.
+13. **US13 — Abandonar ou render-se numa partida:** Como jogador, quero poder abandonar ou render-me durante um jogo em curso, para terminar a partida antecipadamente quando necessário.
+14. **US14 — Solicitar desforra (Rematch) no fim do jogo:** Como jogador, quero clicar na opção de desforra após o término da partida, para jogar novamente contra o mesmo adversário.
+15. **US15 — Consultar tabela de classificação (Leaderboard):** Como jogador, quero aceder ao ranking global de jogadores da Batalha Naval, para ver os melhores classificados e a minha posição.
+16. **US16 — Alterar o idioma da interface:** Como jogador, quero selecionar o idioma da plataforma no menu de definições ou rodapé, para navegar no site na minha língua preferida.
+
+### Distribuição das User Stories por Membro
+* **122615 (Rodrigo Chaves):** US5, US6, US7, US8
+* **122650 (Miguel Pancada):** US1, US2, US3, US4
+* **122652 (Gonçalo Gonçalves):** US9, US10, US11, US12
+* **129787 (António Contente):** US13, US14, US15, US16
