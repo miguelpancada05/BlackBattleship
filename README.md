@@ -18,7 +18,7 @@
 6. **US6 — Posicionar navios manualmente na grelha:** Como jogador, quero arrastar ou colocar os meus navios nas células da grelha durante a fase de preparação, para definir a minha estratégia defensiva.
 7. **US7 — Rodar orientação dos navios:** Como jogador, quero rodar um navio entre a posição horizontal e vertical antes ou durante o posicionamento, para ajustar a disposição da frota no tabuleiro.
 8. **US8 — Posicionar frota aleatoriamente:** Como jogador, quero clicar no botão de posicionamento aleatório, para distribuir automaticamente todos os navios na grelha antes de iniciar o jogo.
-9. **US9 — Confirmar frota e iniciar combate:** Como jogador, quero confirmar a disposição final dos meus navios, para dar início à fase de disparos da partida.
+9. **US9 — Configurar as definições da partida contra o robot:** Como jogador, quero abrir as definições do modo "Play vs robot" e escolher o tempo por turno, os minutos por jogador e quem joga primeiro (ou ativar tempo ilimitado), para adaptar a partida ao meu ritmo.
 10. **US10 — Efetuar disparo no tabuleiro adversário:** Como jogador, quero clicar numa célula do tabuleiro do adversário no meu turno, para disparar e verificar se acertei num navio ou na água.
 11. **US11 — Visualizar estado de navio afundado:** Como jogador, quero ver uma indicação visual quando todas as células de um navio adversário são atingidas, para saber que esse navio foi afundado.
 12. **US12 — Enviar mensagens ou emojis no chat da partida:** Como jogador, quero enviar mensagens rápidas ou reações no chat durante o jogo, para comunicar com o meu adversário.
