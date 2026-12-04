@@ -6,6 +6,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import java.time.Duration;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class MainPageTest {
     private WebDriver driver;
@@ -18,6 +21,14 @@ public class MainPageTest {
         driver.get("https://www.jetbrains.com/");
 
         mainPage = new MainPage(driver);
+    // Fecha o aviso de cookies (aparece sempre num Chrome "limpo" aberto pelo Selenium)
+    try {
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.elementToBeClickable(mainPage.cookieAllowButton));
+        mainPage.closePopUp();
+    } catch (Exception e) {
+        // Se o aviso não aparecer, segue em frente
+    }
     }
 
 @AfterEach    public void tearDown() {
@@ -25,17 +36,25 @@ public class MainPageTest {
     }
 
     @Test
-    public void search() {
+    public void search() throws InterruptedException {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
         mainPage.searchButton.click();
 
-        WebElement searchField = driver.findElement(By.cssSelector("[data-test='search-input']"));
+        // Caixa de pesquisa do cabeçalho
+        WebElement searchField = wait.until(ExpectedConditions.elementToBeClickable(
+                By.cssSelector("input[data-test-id='search-input']")));
         searchField.sendKeys("Selenium");
+        // Pausa "humana": o site só regista o texto pouco depois de se parar de escrever
+        Thread.sleep(1500);
+        searchField.sendKeys(Keys.ENTER);
 
-        WebElement submitButton = driver.findElement(By.cssSelector("button[data-test='full-search-button']"));
-        submitButton.click();
-
-        WebElement searchPageField = driver.findElement(By.cssSelector("input[data-test='search-input']"));
-assertEquals("Selenium", searchPageField.getAttribute("value"));    }
+        // Depois do Enter abre a camada de resultados (?s=full), com outra caixa (placeholder "Search").
+        // O texto fica na propriedade "value" do <input> (getDomProperty), não no atributo HTML.
+        By resultsField = By.cssSelector("input[data-test-id='search-input'][placeholder='Search']");
+        wait.until(d -> "Selenium".equals(d.findElement(resultsField).getDomProperty("value")));
+        assertEquals("Selenium", driver.findElement(resultsField).getDomProperty("value"));
+    }
 
     @Test
     public void toolsMenu() {
@@ -50,7 +69,6 @@ assertEquals("Selenium", searchPageField.getAttribute("value"));    }
         mainPage.seeDeveloperToolsButton.click();
         mainPage.findYourToolsButton.click();
 
-        WebElement productsList = driver.findElement(By.id("products-page"));
-        assertTrue(productsList.isDisplayed());
+        WebElement productsList = driver.findElement(By.cssSelector("div.products-overview-page"));        assertTrue(productsList.isDisplayed());
 assertEquals("All Developer Tools and Products by JetBrains", driver.getTitle());    }
 }
