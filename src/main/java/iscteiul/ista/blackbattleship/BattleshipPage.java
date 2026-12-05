@@ -1,6 +1,8 @@
 package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -50,6 +52,8 @@ public class BattleshipPage {
     protected static final By OPPONENT_BOARD = By.cssSelector(".opponent app-battleship-board");
     /** Zona do adversário; tem a classe "disable" quando não é a nossa vez de jogar. */
     protected static final By OPPONENT_AREA = By.cssSelector("div.opponent");
+    /** Mensagem de fim de jogo. */
+    protected static final By GAME_OVER = By.xpath("//*[contains(text(),'You won!') or contains(text(),'You lost!')]");
 
     protected final WebDriver driver;
     protected final WebDriverWait wait;
@@ -138,9 +142,17 @@ public class BattleshipPage {
         return driver.getCurrentUrl().contains("/r/");
     }
 
-    /** Espera (até 60 s) que seja a vez do jogador disparar. */
+    /** @return {@code true} se a partida já tiver terminado ("You won!" ou "You lost!") */
+    public boolean isGameOver() {
+        return !driver.findElements(GAME_OVER).isEmpty();
+    }
+
+    /** Espera (até 60 s) que seja a vez do jogador disparar, ou que a partida termine. */
     public void waitForMyTurn() {
         new WebDriverWait(driver, Duration.ofSeconds(60)).until(d -> {
+            if (isGameOver()) {
+                return true;
+            }
             List<WebElement> area = d.findElements(OPPONENT_AREA);
             return !area.isEmpty() && !area.get(0).getAttribute("class").contains("disable");
         });
@@ -177,23 +189,74 @@ public class BattleshipPage {
      */
     public void fireAt(int row, int column) {
         waitForMyTurn();
+        if (isGameOver()) {
+            return;
+        }
+        // centra a célula no ecrã, longe de banners fixos no fundo da página
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", driver.findElement(opponentCell(row, column)));
         // Um clique feito durante a vez do robot é ignorado pelo site: por isso repete-se o clique
-        // (com uma pausa) até o tiro ficar registado na célula.
+        // (com uma pausa) até o tiro ficar registado na célula ou a partida terminar.
         new WebDriverWait(driver, Duration.ofSeconds(60)).until(d -> {
-            if (isCellShot(row, column)) {
+            if (isCellShot(row, column) || isGameOver()) {
                 return true;
             }
+            WebElement cell = d.findElement(opponentCell(row, column));
             try {
-                d.findElement(opponentCell(row, column)).click();
+                cell.click();
                 Thread.sleep(700);
+            } catch (ElementClickInterceptedException e) {
+                // um anúncio flutuante está por cima da célula: esconde-se e tenta de novo
+                hideFloatingAds();
+                hideOverlayOn(cell);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             } catch (Exception e) {
                 // célula momentaneamente indisponível (animação): tenta de novo
             }
-            return isCellShot(row, column);
+            return isCellShot(row, column) || isGameOver();
         });
         pause();
+    }
+
+    /**
+     * Esconde o elemento (anúncio, banner) que esteja por cima do centro de um elemento da página,
+     * escondendo o seu primeiro antepassado com posição fixa.
+     *
+     * @param element elemento que deve ficar visível e clicável
+     */
+    protected void hideOverlayOn(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript(
+                "var t = arguments[0], r = t.getBoundingClientRect();"
+                        + "var el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);"
+                        + "if (!el || t.contains(el)) { return; }"
+                        + "var e = el;"
+                        + "while (e && e !== document.body) {"
+                        + "  var pos = getComputedStyle(e).position;"
+                        + "  if (pos === 'fixed' || pos === 'sticky') { e.style.display = 'none'; return; }"
+                        + "  e = e.parentElement;"
+                        + "}"
+                        + "el.style.pointerEvents = 'none';",
+                element);
+    }
+
+    /**
+     * Esconde os anúncios em vídeo que flutuam por cima da página (por exemplo no canto inferior
+     * direito), porque intercetam os cliques nas células do tabuleiro e no chat.
+     * Esconde o primeiro antepassado com posição fixa de cada vídeo que não pertença ao jogo.
+     */
+    public void hideFloatingAds() {
+        ((JavascriptExecutor) driver).executeScript(
+                "document.querySelectorAll('video').forEach(function (v) {"
+                        + "  if (v.closest('app-battleship-board')) { return; }"
+                        + "  var e = v;"
+                        + "  while (e && e !== document.body) {"
+                        + "    var pos = getComputedStyle(e).position;"
+                        + "    if (pos === 'fixed' || pos === 'sticky') { e.style.display = 'none'; return; }"
+                        + "    e = e.parentElement;"
+                        + "  }"
+                        + "  v.style.display = 'none';"
+                        + "});");
     }
 
     /** Pausa curta para a execução se parecer com a de um utilizador humano. */
