@@ -1,0 +1,153 @@
+{
+  "id": "122650-battleship-suite",
+  "version": "2.0",
+  "name": "TestSuite_122650",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "us1-nickname",
+      "name": "UserStoryTest1",
+      "commands": [
+        {
+          "id": "101",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "value": ""
+        },
+        {
+          "id": "102",
+          "command": "click",
+          "target": "css=button.fc-cta-do-not-consent",
+          "value": ""
+        },
+        {
+          "id": "103",
+          "command": "click",
+          "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]",
+          "value": ""
+        },
+        {
+          "id": "104",
+          "command": "type",
+          "target": "css=input[formcontrolname='username']",
+          "value": "Jogador122650"
+        },
+        {
+          "id": "105",
+          "command": "click",
+          "target": "xpath=//button[normalize-space()='Continue']",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "us2-play-vs-robot",
+      "name": "UserStoryTest2",
+      "commands": [
+        {
+          "id": "201",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "value": ""
+        },
+        {
+          "id": "202",
+          "command": "click",
+          "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]",
+          "value": ""
+        },
+        {
+          "id": "203",
+          "command": "waitForElementVisible",
+          "target": "css=.opponent app-battleship-board",
+          "value": "15000"
+        },
+        {
+          "id": "204",
+          "command": "assertElementPresent",
+          "target": "css=.opponent app-battleship-board",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "us3-play-online",
+      "name": "UserStoryTest3",
+      "commands": [
+        {
+          "id": "301",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "value": ""
+        },
+        {
+          "id": "302",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Play online')]",
+          "value": ""
+        },
+        {
+          "id": "303",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'searching') or normalize-space()='Cancel']",
+          "value": "15000"
+        },
+        {
+          "id": "304",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'searching') or normalize-space()='Cancel']",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "us4-play-with-friend",
+      "name": "UserStoryTest4",
+      "commands": [
+        {
+          "id": "401",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "value": ""
+        },
+        {
+          "id": "402",
+          "command": "click",
+          "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play with a friend')]",
+          "value": ""
+        },
+        {
+          "id": "403",
+          "command": "waitForElementVisible",
+          "target": "css=mat-dialog-container input[readonly], input[value*='papergames.io']",
+          "value": "15000"
+        },
+        {
+          "id": "404",
+          "command": "assertElementPresent",
+          "target": "css=mat-dialog-container input[readonly], input[value*='papergames.io']",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-122650",
+      "name": "TestSuite_122650",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "us1-nickname",
+        "us2-play-vs-robot",
+        "us3-play-online",
+        "us4-play-with-friend"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/en/battleship"
+  ],
+  "plugins": []
+}
