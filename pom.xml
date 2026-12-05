@@ -24,7 +24,7 @@
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-java</artifactId>
       <version>${selenium.version}</version>
-      <scope>test</scope>
+      <!-- sem scope "test": as Page Object Classes em src/main/java também usam o Selenium -->
     </dependency>
     <dependency>
       <groupId>com.codeborne</groupId>
