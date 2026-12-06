@@ -1,12 +1,13 @@
 # BlackBattleship — Engenharia de Software (Ficha 5)
 
 ## Membros do Grupo
-* **122615** — Rodrigo Chaves
-* **122650** — Miguel Pancada
-* **122652** — Gonçalo Gonçalves
-* **129787** — António Contente
+- **122615** — Rodrigo Chaves
+- **122650** — Miguel Pancada
+- **122652** — Gonçalo Gonçalves
+- **129787** — António Contente
 
-
+## Vídeo de Demonstração
+- [Ver demonstração do projeto no YouTube](https://youtu.be/SsKRh5jgF1c)
 
 ## Product Backlog (Scrum User Stories)
 
@@ -28,7 +29,7 @@
 16. **US16 — Alterar o idioma da interface:** Como jogador, quero selecionar o idioma da plataforma no menu de definições ou rodapé, para navegar no site na minha língua preferida.
 
 ### Distribuição das User Stories por Membro
-* **122615 (Rodrigo Chaves):** US5, US6, US7, US8
-* **122650 (Miguel Pancada):** US1, US2, US3, US4
-* **122652 (Gonçalo Gonçalves):** US9, US10, US11, US12
-* **129787 (António Contente):** US13, US14, US15, US16
+- **122615 (Rodrigo Chaves):** US5, US6, US7, US8
+- **122650 (Miguel Pancada):** US1, US2, US3, US4
+- **122652 (Gonçalo Gonçalves):** US9, US10, US11, US12
+- **129787 (António Contente):** US13, US14, US15, US16
