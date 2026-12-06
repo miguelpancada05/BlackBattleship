@@ -23,8 +23,8 @@
 11. **US11 — Visualizar estado de navio afundado:** Como jogador, quero ver uma indicação visual quando todas as células de um navio adversário são atingidas, para saber que esse navio foi afundado.
 12. **US12 — Enviar mensagens ou emojis no chat da partida:** Como jogador, quero enviar mensagens rápidas ou reações no chat durante o jogo, para comunicar com o meu adversário.
 13. **US13 — Abandonar ou render-se numa partida:** Como jogador, quero poder abandonar ou render-me durante um jogo em curso, para terminar a partida antecipadamente quando necessário.
-14. **US14 — Solicitar desforra (Rematch) no fim do jogo:** Como jogador, quero clicar na opção de desforra após o término da partida, para jogar novamente contra o mesmo adversário.
-15. **US15 — Consultar tabela de classificação (Leaderboard):** Como jogador, quero aceder ao ranking global de jogadores da Batalha Naval, para ver os melhores classificados e a minha posição.
+14. **US14 — Convidar amigo para partida privada (Lobby de convite):** Como jogador, quero aceder ao modo "Play with a friend" e visualizar o ecrã de convite com o respetivo endereço de acesso, para aguardar a entrada de um amigo na partida.
+15. **US15 — Consultar tabela de classificação (Leaderboard):** Como jogador, quero aceder à tabela de classificação diária da Batalha Naval, para consultar os jogadores com maior pontuação.
 16. **US16 — Alterar o idioma da interface:** Como jogador, quero selecionar o idioma da plataforma no menu de definições ou rodapé, para navegar no site na minha língua preferida.
 
 ### Distribuição das User Stories por Membro
