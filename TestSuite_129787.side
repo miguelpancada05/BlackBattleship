@@ -1,0 +1,219 @@
+{
+  "id": "992797c0-3c2c-45e6-8f35-dc41d00430b6",
+  "version": "2.0",
+  "name": "TestSuite_129787",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "a37321c9-4fc8-4132-a579-242170ddac44",
+    "name": "UserStory16",
+    "commands": [{
+      "id": "e175d7b7-5e3d-4019-b4ab-8432fe51d953",
+      "comment": "Abrir página inicial da Batalha Naval",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "f8584ccb-0c22-433b-b3e8-c3e8be4463da",
+      "comment": "Definir tamanho da janela do browser",
+      "command": "setWindowSize",
+      "target": "637x768",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b6365500-0a11-4031-aaf0-adff5261c781",
+      "comment": "Abrir menu de configurações",
+      "command": "click",
+      "target": "xpath=//div[2]/app-header-nav/mat-toolbar/app-settings-menu/button/span[3]",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//div[2]/app-header-nav/mat-toolbar/app-settings-menu/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "97fc6594-096b-4741-be95-856428cc1398",
+      "comment": "Abrir menu de seleção de linguagem",
+      "command": "click",
+      "target": "css=.pg-form > .pg-form-row > label",
+      "targets": [
+        ["css=.pg-form > .pg-form-row > label", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-settings-dialog/app-dialog-layout/div/section/div/div/div/div/label", "xpath:idRelative"],
+        ["xpath=//section/div/div/div/div/label", "xpath:position"],
+        ["xpath=//label[contains(.,'Language')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "249d37e1-6c26-463b-9e12-912548e07623",
+      "comment": "Selecionar linguagem",
+      "command": "click",
+      "target": "xpath=//*[contains(text(), 'Português')]",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-menu-item-text", "css:finder"],
+        ["xpath=//div[@id='mat-menu-panel-serverApp0']/div/button[10]/span", "xpath:idRelative"],
+        ["xpath=//button[10]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Português do Brasil')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6b0e47aa-42e2-458e-b4bd-be7f35147f42",
+      "comment": "Verificar que o botão principal mudou para Português",
+      "command": "assertText",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": "Jogar contra robô"
+    }]
+  }, {
+    "id": "c8900d30-2853-48bb-b3b7-e72cf8e8390c",
+    "name": "UserStory15",
+    "commands": [{
+      "id": "e5c675e4-b5c2-48d4-99b2-571f5e9596b4",
+      "comment": "Abrir página da Batalha Naval",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "3a76f8b3-bd62-4987-864c-c5bb4ed1f622",
+      "comment": "Selecionar tamanho da janela do navegador",
+      "command": "setWindowSize",
+      "target": "637x768",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d969e311-afb6-4acc-816d-ad8f66c757ec",
+      "comment": "Clicar em See all na Daily leaderboard",
+      "command": "click",
+      "target": "linkText=See all",
+      "targets": [
+        ["linkText=See all", "linkText"],
+        ["css=.text-end > .btn", "css:finder"],
+        ["xpath=//a[contains(text(),'See all')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/en/t/eDO19IOGo')]", "xpath:href"],
+        ["xpath=//div[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'See all')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "f1c8c066-f4f7-45b8-95a7-5e0bb9321173",
+      "comment": "Verificar que a tabela de classificação foi apresentada",
+      "command": "assertElementPresent",
+      "target": "css=.tvh__name",
+      "targets": [],
+      "value": "Battleships - 2026-12-06"
+    }]
+  }, {
+    "id": "a0d509f2-cc5c-4e47-a1c0-4310f8ea2f45",
+    "name": "UserStory13",
+    "commands": [{
+      "id": "9774e11a-0a92-430a-b27b-5061cede85aa",
+      "comment": "Abrir página da Batalha Naval",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b3802ee1-636e-4839-b47e-86ff7bd97e33",
+      "comment": "Selecionar tamanho da janela do navegador",
+      "command": "setWindowSize",
+      "target": "637x768",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b29598c9-cdb6-4286-9848-532592b8a4ab",
+      "comment": "Começar jogo contra robo",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b40d9b66-7e11-4fe7-85e0-06fd56d201be",
+      "comment": "Clicar em botão de desistir",
+      "command": "click",
+      "target": "xpath=//button[contains(.,'Abort game')]",
+      "targets": [
+        ["css=.btn", "css:finder"],
+        ["xpath=//span/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Abort game')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d71ee7e1-f0a5-416b-bfea-915752092358",
+      "comment": "Clicar no botão de confirmar desistencia",
+      "command": "click",
+      "target": "xpath=(//button[@type='button'])[3]",
+      "targets": [
+        ["css=.btn-danger", "css:finder"],
+        ["xpath=(//button[@type='button'])[3]", "xpath:attributes"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-confirm-leave-dialog/app-dialog-layout/div/footer/button[2]", "xpath:idRelative"],
+        ["xpath=//footer/button[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cfb3d743-2a9b-4929-b9e0-de1bc3bb5429",
+      "comment": "Verificar que voltamos á página inicial",
+      "command": "assertElementPresent",
+      "target": "css=.h3",
+      "targets": [
+        ["css=.h3", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'Battleship Online')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "77b545e8-92a6-4866-bc4b-47929b294925",
+    "name": "UserStory14",
+    "commands": [{
+      "id": "5e0ed412-5068-42d2-b098-faf273dbe5b8",
+      "comment": "Abrir página da Batalha Naval",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "0b3188da-ba51-460c-9507-df1296278076",
+      "comment": "Selecionar tamanho da janela do navegador",
+      "command": "setWindowSize",
+      "target": "637x768",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "3f11bb47-3045-4b2a-9c43-8efaceb2386b",
+      "comment": "Clicar na opção de criar torneio",
+      "command": "click",
+      "target": "css=.position-relative > .front",
+      "targets": [
+        ["css=.position-relative > .front", "css:finder"],
+        ["xpath=//a/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "760cb154-04d8-498c-9ac6-dfa93af0b2fc",
+      "comment": "Verificar que abrimos a página de torneio",
+      "command": "assertElementPresent",
+      "target": "css=h1",
+      "targets": [
+        ["css=h1", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'Tournament creation')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "e6dd21a3-9f20-445a-b732-5cd3468b35aa",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["https://papergames.io/", "https://papergames.io/en/battleship"],
+  "plugins": []
+}
