@@ -4,7 +4,7 @@ import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
 import org.openqa.selenium.By;
-import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.FindBy;
 
 import java.time.Duration;
@@ -31,8 +31,8 @@ public class BattleshipSelenidePage {
 
     /** Pausa "humana" entre ações, em milissegundos. */
     protected static final long HUMAN_PAUSE_MS = 1000;
-    /** Tempo máximo à espera da vez do jogador ou de um tiro ficar registado. */
-    protected static final Duration LONG_WAIT = Duration.ofSeconds(60);
+    /** Tempo máximo à espera da vez do jogador ou de um tiro ficar registado, antes de recarregar a página. */
+    protected static final Duration TURN_WAIT = Duration.ofSeconds(20);
 
     // ---------- elementos fixos (Page Factory) ----------
     /** Botão "Do not consent" do diálogo de consentimento de cookies. */
@@ -152,10 +152,32 @@ public class BattleshipSelenidePage {
         return gameOver.exists();
     }
 
-    /** Espera (até 60 s) que seja a vez do jogador disparar, ou que a partida termine. */
+    /**
+     * Espera que seja a vez do jogador disparar, ou que a partida termine.
+     * <p>
+     * Às vezes a página do jogo deixa de receber as jogadas do robot e fica parada.
+     * Se a vez não chegar em 20 s, a página da sala é recarregada (o jogo continua no
+     * servidor) e volta-se a esperar, até 3 vezes.
+     */
     public void waitForMyTurn() {
-        Selenide.Wait().withTimeout(LONG_WAIT)
+        for (int round = 0; round < 3; round++) {
+            try {
+                Selenide.Wait().withTimeout(TURN_WAIT)
+                        .until(d -> isGameOver() || !opponentArea.has(cssClass("disable")));
+                return;
+            } catch (TimeoutException e) {
+                reloadGameRoom();
+            }
+        }
+        Selenide.Wait().withTimeout(TURN_WAIT)
                 .until(d -> isGameOver() || !opponentArea.has(cssClass("disable")));
+    }
+
+    /** Recarrega a página da sala de jogo e espera que o tabuleiro do adversário volte a aparecer. */
+    protected void reloadGameRoom() {
+        Selenide.refresh();
+        opponentBoard.shouldBe(visible, Duration.ofSeconds(30));
+        pause();
     }
 
     // ---------- tabuleiro do adversário ----------
@@ -200,28 +222,65 @@ public class BattleshipSelenidePage {
      * @param column coluna (0 a 9)
      */
     public void fireAt(int row, int column) {
-        waitForMyTurn();
-        if (isGameOver()) {
-            return;
+        for (int round = 0; round < 3; round++) {
+            waitForMyTurn();
+            if (isGameOver()) {
+                return;
+            }
+            try {
+                shootUntilRegistered(row, column);
+                pause();
+                return;
+            } catch (TimeoutException e) {
+                // o tiro não ficou registado: a página pode ter parado; recarrega e tenta de novo
+                reloadGameRoom();
+            }
         }
+        throw new AssertionError("O tiro na célula (" + row + ", " + column + ") não ficou registado");
+    }
+
+    /**
+     * Clica numa célula até o tiro ficar registado (até 20 s). Um clique feito durante a vez
+     * do robot é ignorado pelo site, por isso o clique é repetido.
+     */
+    private void shootUntilRegistered(int row, int column) {
         SelenideElement cell = opponentCell(row, column);
         cell.scrollIntoView("{block: 'center'}");
-        Selenide.Wait().withTimeout(LONG_WAIT).until(d -> {
+        int[] attempts = {0};
+        Selenide.Wait().withTimeout(TURN_WAIT).until(d -> {
             if (isCellShot(row, column) || isGameOver()) {
                 return true;
             }
+            attempts[0]++;
             try {
-                // clique "real" do WebDriver: o jogo ignora cliques feitos por JavaScript
-                cell.toWebElement().click();
-                sleep(700);
-            } catch (ElementClickInterceptedException e) {
-                hideFloatingAds();
+                if (attempts[0] <= 3) {
+                    // clique "real" do WebDriver, como o de um utilizador
+                    cell.toWebElement().click();
+                } else {
+                    // vários cliques reais sem efeito: envia o evento de clique diretamente à célula
+                    hideFloatingAds();
+                    dispatchClick(cell);
+                }
             } catch (RuntimeException e) {
-                // célula momentaneamente indisponível (animação): tenta de novo
+                // algo (anúncio, banner, animação) está por cima da célula: esconde os anúncios
+                // e envia o evento de clique diretamente à célula
+                hideFloatingAds();
+                dispatchClick(cell);
             }
+            sleep(1500);
             return isCellShot(row, column) || isGameOver();
         });
-        pause();
+    }
+
+    /**
+     * Envia um evento de clique diretamente a um elemento (como faria o rato), mesmo que
+     * outro elemento esteja por cima dele.
+     *
+     * @param element elemento a clicar
+     */
+    protected void dispatchClick(SelenideElement element) {
+        executeJavaScript("arguments[0].dispatchEvent(new MouseEvent('click',"
+                + " {bubbles: true, cancelable: true, view: window}));", element);
     }
 
     /**
