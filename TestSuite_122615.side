@@ -1,0 +1,571 @@
+{
+  "id": "a9932b34-e9e2-4964-b7b7-e1e0be60c970",
+  "version": "2.0",
+  "name": "TestSuite_122615",
+  "url": "https://papergames.io",
+  "tests": [
+    {
+      "id": "59dc8bde-71c1-4c72-9aec-ea05e0b88754",
+      "name": "UserStoryTest5",
+      "commands": [
+        {
+          "id": "93cbb13e-9c0e-4fff-b2ba-349287b086f0",
+          "comment": "abrir a página do jogo Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ba6ba430-d6cb-4d55-918f-58746b3fda9d",
+          "comment": "maximizar a janela",
+          "command": "setWindowSize",
+          "target": "1920x1080",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7bf0720a-352c-4774-bffa-45c87f985f1f",
+          "comment": "esperar que o diálogo de cookies possa aparecer",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3ff68cc1-bad1-46de-afc9-32772f552f60",
+          "comment": "verificar se o diálogo de cookies apareceu",
+          "command": "executeScript",
+          "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
+          "targets": [],
+          "value": "temCookies"
+        },
+        {
+          "id": "b0e8d470-e6d8-41e1-b318-700d8dda34c7",
+          "comment": "se o diálogo de cookies apareceu",
+          "command": "if",
+          "target": "${temCookies}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2f58d3ad-2eef-4501-96d9-24018abd4f91",
+          "comment": "recusar os cookies não essenciais",
+          "command": "click",
+          "target": "css=button.fc-cta-do-not-consent",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "37878748-b0ca-4697-bbba-448756284066",
+          "comment": "fim da verificação dos cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1e6335f7-9c02-4164-9d00-3057e49889f5",
+          "comment": "fazer scroll até à secção das regras",
+          "command": "executeScript",
+          "target": "document.evaluate(\"//h2[normalize-space()='Rules of Battleship game online']\",document,null,9,null).singleNodeValue.scrollIntoView({block:'center'})",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "208a6255-b3c8-4345-bc7d-6fadb03fd787",
+          "comment": "pausa para o utilizador ver as regras",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c4b1cce1-7cfc-43eb-a3f9-23468d807b50",
+          "comment": "verificar o título das regras do jogo",
+          "command": "assertText",
+          "target": "xpath=//h2[normalize-space()='Rules of Battleship game online']",
+          "targets": [],
+          "value": "Rules of Battleship game online"
+        },
+        {
+          "id": "24fdd83b-4f66-418f-a9be-6e9e7a31cf53",
+          "comment": "verificar que as regras indicam a grelha 10x10",
+          "command": "verifyElementPresent",
+          "target": "xpath=//h2[normalize-space()='Rules of Battleship game online']/following-sibling::p[1][contains(.,'10x10 grid')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7d9da0b0-e487-4054-ab16-18f674cad445",
+          "comment": "verificar que as regras indicam a frota de cinco navios",
+          "command": "verifyElementPresent",
+          "target": "xpath=//h2[normalize-space()='Rules of Battleship game online']/following-sibling::p[1][contains(.,'fleet of five ships')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "8afda042-2e48-4074-bd92-09c94147155a",
+      "name": "UserStoryTest6",
+      "commands": [
+        {
+          "id": "d206969a-d0d7-493b-993a-eb46aff3286f",
+          "comment": "abrir a página do jogo Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9777af0d-a8a9-4244-8566-ea5070152ebb",
+          "comment": "maximizar a janela",
+          "command": "setWindowSize",
+          "target": "1920x1080",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a00506e3-f243-4950-aa8a-f0aa3d4e2261",
+          "comment": "esperar que o diálogo de cookies possa aparecer",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9aef4fd-2806-4514-b5bd-a1d10784e109",
+          "comment": "verificar se o diálogo de cookies apareceu",
+          "command": "executeScript",
+          "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
+          "targets": [],
+          "value": "temCookies"
+        },
+        {
+          "id": "0176be07-de48-42c0-9eee-e6129b3a8210",
+          "comment": "se o diálogo de cookies apareceu",
+          "command": "if",
+          "target": "${temCookies}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "28ff1405-9cbd-4a54-a9e7-ab3b5a9b1a1a",
+          "comment": "recusar os cookies não essenciais",
+          "command": "click",
+          "target": "css=button.fc-cta-do-not-consent",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "55db225b-8ee8-4330-9f88-1cddc549f71b",
+          "comment": "fim da verificação dos cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2bffdf92-fe15-431c-b96c-564d5327cacf",
+          "comment": "clicar em Play vs robot",
+          "command": "click",
+          "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4264f016-09dd-4237-9f6d-56b346374e29",
+          "comment": "esperar que o diálogo do nickname possa aparecer",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "98e914ba-09b4-453f-93fb-499f45f89620",
+          "comment": "verificar se o jogo pede nickname",
+          "command": "executeScript",
+          "target": "return document.querySelector(\"input[formcontrolname='username']\") !== null",
+          "targets": [],
+          "value": "temNick"
+        },
+        {
+          "id": "262f3e45-9549-4eba-b4d0-835c6e7eddfb",
+          "comment": "se o jogo pediu nickname",
+          "command": "if",
+          "target": "${temNick}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0c893ac7-cea5-478d-8680-c125ee2ce611",
+          "comment": "escrever o nickname Rodrigo122615",
+          "command": "executeScript",
+          "target": "const i = document.querySelector(\"input[formcontrolname='username']\"); i.value = 'Rodrigo122615'; i.dispatchEvent(new Event('input', {bubbles: true})); return true;",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "57fac24f-8575-4911-b62e-fc8b55d893a1",
+          "comment": "confirmar o nickname",
+          "command": "click",
+          "target": "xpath=//button[normalize-space()='Continue']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2b8f55cf-8bb2-4973-b8d4-fec1cfd4d23a",
+          "comment": "fim da verificação do nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "883a08bc-f3c0-4e55-a81e-c838b6c3544f",
+          "comment": "esperar que o jogo contra o robot abra",
+          "command": "waitForElementVisible",
+          "target": "css=div.current-player app-battleship-board",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "e9c7d1a2-afca-40b9-a923-dfb0228a948e",
+          "comment": "esperar que seja a vez do jogador disparar",
+          "command": "waitForElementVisible",
+          "target": "xpath=//div[contains(@class,'opponent') and not(contains(@class,'disable'))]",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "406d3e22-c35c-46b1-8cc2-e4df831efa7f",
+          "comment": "verificar que o jogador começa com 2 grandes mísseis",
+          "command": "assertText",
+          "target": "xpath=//button[contains(@class,'weapon-button') and .//img[@alt='missile']]/span[contains(@class,'badge')]",
+          "targets": [],
+          "value": "2"
+        },
+        {
+          "id": "e1b214ca-04bd-4fe7-90ba-4a0a27f509f5",
+          "comment": "selecionar o grande míssil na barra de armas",
+          "command": "click",
+          "target": "xpath=//button[contains(@class,'weapon-button') and .//img[@alt='missile']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "501a57c5-7e3a-45cd-bf1c-1769dcf4bf92",
+          "comment": "pausa antes de disparar",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a58196c5-c25b-45fb-9384-94ec204f9e8f",
+          "comment": "disparar o grande míssil no centro do tabuleiro do adversário",
+          "command": "click",
+          "target": "css=div.opponent app-battleship-board td.cell-4-4",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d1370ed0-8d19-4469-8463-09e36bc7e62b",
+          "comment": "esperar pela animação do disparo",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aafa77e5-91ab-44b4-b2f4-565fad4bec75",
+          "comment": "verificar que resta 1 grande míssil",
+          "command": "assertText",
+          "target": "xpath=//button[contains(@class,'weapon-button') and .//img[@alt='missile']]/span[contains(@class,'badge')]",
+          "targets": [],
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "ac854b10-2764-4be9-937d-6dd059f1c8e8",
+      "name": "UserStoryTest7",
+      "commands": [
+        {
+          "id": "4fc2cb8d-db52-40b2-9c5d-b9540c93d711",
+          "comment": "abrir a página do jogo Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ac25a89d-4baa-431b-bd3a-9229db487d04",
+          "comment": "maximizar a janela",
+          "command": "setWindowSize",
+          "target": "1920x1080",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dbb8f258-f8ac-4bf5-a521-e4a22027c89b",
+          "comment": "esperar que o diálogo de cookies possa aparecer",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8fbb008d-8674-4d2a-a517-0da360fb3b6e",
+          "comment": "verificar se o diálogo de cookies apareceu",
+          "command": "executeScript",
+          "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
+          "targets": [],
+          "value": "temCookies"
+        },
+        {
+          "id": "0f976518-ad23-4f54-9e4f-d838629bdac9",
+          "comment": "se o diálogo de cookies apareceu",
+          "command": "if",
+          "target": "${temCookies}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8e222167-e8c5-4bd0-9f1a-3b176e7c523a",
+          "comment": "recusar os cookies não essenciais",
+          "command": "click",
+          "target": "css=button.fc-cta-do-not-consent",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "99cf5365-a414-4da6-bbea-36912f04b01f",
+          "comment": "fim da verificação dos cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cf99c932-66b9-419f-bf19-3aebd933e1fc",
+          "comment": "fazer scroll até às perguntas frequentes",
+          "command": "executeScript",
+          "target": "document.evaluate(\"//h2[normalize-space()='Frequently asked questions']\",document,null,9,null).singleNodeValue.scrollIntoView({block:'center'})",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c186de8c-f2d8-460b-8bb5-adee9c01a306",
+          "comment": "pausa para o utilizador ver as perguntas frequentes",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5d6330a5-25b0-4d37-8a60-54ac1760fa56",
+          "comment": "verificar o título das perguntas frequentes",
+          "command": "assertText",
+          "target": "xpath=//h2[normalize-space()='Frequently asked questions']",
+          "targets": [],
+          "value": "Frequently asked questions"
+        },
+        {
+          "id": "0f6b866c-a04c-44c5-9bfa-16d545c85ebe",
+          "comment": "verificar a pergunta sobre o número de navios",
+          "command": "assertText",
+          "target": "xpath=//h3[normalize-space()='How many ships are in Battleship?']",
+          "targets": [],
+          "value": "How many ships are in Battleship?"
+        },
+        {
+          "id": "38913e29-913b-4c55-a3dd-102a51171ab2",
+          "comment": "verificar que a resposta indica cinco navios",
+          "command": "verifyElementPresent",
+          "target": "xpath=//h3[normalize-space()='How many ships are in Battleship?']/following-sibling::p[1][contains(.,'five ships')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "db9ec2c1-ed60-45db-8f53-41f9cf55a74c",
+      "name": "UserStoryTest8",
+      "commands": [
+        {
+          "id": "22d99cf5-97b9-4a76-8ea6-1a86ecb82e8c",
+          "comment": "abrir a página do jogo Battleship",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9ba83881-2787-4335-89bf-253edb5a4502",
+          "comment": "maximizar a janela",
+          "command": "setWindowSize",
+          "target": "1920x1080",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6f069075-0a63-4774-9b12-7c14a94e4d5e",
+          "comment": "esperar que o diálogo de cookies possa aparecer",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d6da2bd3-ae6d-4d42-b5af-26c494f44889",
+          "comment": "verificar se o diálogo de cookies apareceu",
+          "command": "executeScript",
+          "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
+          "targets": [],
+          "value": "temCookies"
+        },
+        {
+          "id": "80ae7566-3120-4b0e-b050-d53971e6405a",
+          "comment": "se o diálogo de cookies apareceu",
+          "command": "if",
+          "target": "${temCookies}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5032857f-f5ce-4471-8c99-59195f94c71c",
+          "comment": "recusar os cookies não essenciais",
+          "command": "click",
+          "target": "css=button.fc-cta-do-not-consent",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d24642c3-d4f6-4b0e-8b06-ee9b6f48e4c1",
+          "comment": "fim da verificação dos cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0b5e0482-7dd5-43d2-bf33-18c9a8067f8c",
+          "comment": "clicar em Play vs robot",
+          "command": "click",
+          "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1cf85738-9934-4620-86c7-352f01153160",
+          "comment": "esperar que o diálogo do nickname possa aparecer",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b5580bab-850d-4466-9bb3-f67888e6140e",
+          "comment": "verificar se o jogo pede nickname",
+          "command": "executeScript",
+          "target": "return document.querySelector(\"input[formcontrolname='username']\") !== null",
+          "targets": [],
+          "value": "temNick"
+        },
+        {
+          "id": "7f3bc1a5-f122-4c87-8beb-54cd9d528b7f",
+          "comment": "se o jogo pediu nickname",
+          "command": "if",
+          "target": "${temNick}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "98071770-12f9-4f85-ad88-898face55283",
+          "comment": "escrever o nickname Rodrigo122615",
+          "command": "executeScript",
+          "target": "const i = document.querySelector(\"input[formcontrolname='username']\"); i.value = 'Rodrigo122615'; i.dispatchEvent(new Event('input', {bubbles: true})); return true;",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6c083fca-dcef-4093-88b7-ee8bc307b863",
+          "comment": "confirmar o nickname",
+          "command": "click",
+          "target": "xpath=//button[normalize-space()='Continue']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5c9d4571-4bed-4b09-b238-e545656e2ea4",
+          "comment": "fim da verificação do nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "73876777-fe89-4201-b964-6afdae33a445",
+          "comment": "esperar que o jogo contra o robot abra",
+          "command": "waitForElementVisible",
+          "target": "css=div.current-player app-battleship-board",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "af2bd6d3-ed88-45e6-98f0-514be0ac81a5",
+          "comment": "verificar o título do tabuleiro do jogador",
+          "command": "assertText",
+          "target": "xpath=//div[contains(@class,'current-player')]//div[contains(@class,'header')]",
+          "targets": [],
+          "value": "Your boats"
+        },
+        {
+          "id": "5373cda4-1926-49c7-8afa-c7922e0123b8",
+          "comment": "verificar que já existem navios na grelha do jogador",
+          "command": "verifyElementPresent",
+          "target": "css=div.current-player div.ship-cell",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eee11032-b250-4fd2-b6a2-376ed7342dbc",
+          "comment": "contar as células ocupadas por navios",
+          "command": "executeScript",
+          "target": "return String(document.querySelectorAll('div.current-player div.ship-cell').length)",
+          "targets": [],
+          "value": "celulasNavio"
+        },
+        {
+          "id": "c6214f5e-1463-4890-b34b-54dc06e65b9b",
+          "comment": "verificar que a frota completa (17 células) foi posicionada automaticamente",
+          "command": "assert",
+          "target": "celulasNavio",
+          "targets": [],
+          "value": "17"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "393a44af-d136-4efc-a39c-0ac708666107",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "59dc8bde-71c1-4c72-9aec-ea05e0b88754",
+        "8afda042-2e48-4074-bd92-09c94147155a",
+        "ac854b10-2764-4be9-937d-6dd059f1c8e8",
+        "db9ec2c1-ed60-45db-8f53-41f9cf55a74c"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/"
+  ],
+  "plugins": []
+}
