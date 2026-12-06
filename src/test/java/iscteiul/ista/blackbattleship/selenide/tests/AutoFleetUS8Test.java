@@ -1,5 +1,6 @@
-package iscteiul.ista.blackbattleship.regrasarmasfrota;
+package iscteiul.ista.blackbattleship.selenide.tests;
 
+import iscteiul.ista.blackbattleship.regrasarmasfrota.BaseSelenideTest;
 import iscteiul.ista.blackbattleship.regrasarmasfrota.pages.BattleshipHomePage;
 import iscteiul.ista.blackbattleship.regrasarmasfrota.pages.GameRoomPage;
 import io.qameta.allure.*;
