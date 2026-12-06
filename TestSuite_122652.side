@@ -1,774 +1,459 @@
 {
-  "id": "fb8f0ac1-96b8-47cb-8a80-09c7e046c6fc",
+  "id": "122650-battleship-suite",
   "version": "2.0",
-  "name": "TestSuite_122652",
+  "name": "TestSuite_122650",
   "url": "https://papergames.io",
   "tests": [{
-    "id": "feb3fb2d-82f7-4eaf-8ca1-4c78d9a2effe",
-    "name": "UserStoryTest9",
+    "id": "us1-122650",
+    "name": "UserStoryTest1",
     "commands": [{
-      "id": "58426863-2a04-4b2a-b7fa-64e30d6b1825",
+      "id": "101",
       "comment": "abrir a página do jogo Battleship",
       "command": "open",
       "target": "/en/battleship",
       "targets": [],
       "value": ""
     }, {
-      "id": "e011201d-9219-4386-9c90-ad7c1d5a5591",
+      "id": "102",
       "comment": "maximizar a janela",
       "command": "setWindowSize",
       "target": "1920x1080",
       "targets": [],
       "value": ""
     }, {
-      "id": "7c2237f1-bcad-4e7e-bf87-c0b3d99936de",
+      "id": "103",
       "comment": "esperar que o diálogo de cookies possa aparecer",
       "command": "pause",
       "target": "3000",
       "targets": [],
       "value": ""
     }, {
-      "id": "5a37b3d0-e0fb-443c-aa05-268cd4669048",
+      "id": "104",
       "comment": "verificar se o diálogo de cookies apareceu",
       "command": "executeScript",
       "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
       "targets": [],
       "value": "temCookies"
     }, {
-      "id": "1b8d3572-8d32-4bb4-a591-efac86525d1a",
-      "comment": "se o diálogo apareceu (só na primeira visita)",
+      "id": "105",
+      "comment": "se o diálogo apareceu",
       "command": "if",
       "target": "${temCookies}",
       "targets": [],
       "value": ""
     }, {
-      "id": "1d754883-0a13-4280-baca-ff6401140fbc",
+      "id": "106",
       "comment": "recusar os cookies não essenciais",
       "command": "click",
       "target": "css=button.fc-cta-do-not-consent",
       "targets": [],
       "value": ""
     }, {
-      "id": "7735ee23-18f9-4c63-9570-5c18ab2daee3",
+      "id": "107",
       "comment": "",
       "command": "end",
       "target": "",
       "targets": [],
       "value": ""
     }, {
-      "id": "edc3a917-c138-4651-92ea-efe08180e29b",
-      "comment": "abrir as definições do Play vs robot (engrenagem)",
-      "command": "click",
-      "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]//button[.//*[@data-icon='gear']]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "859efddc-981d-4d87-b0c2-b6812db14922",
-      "comment": "verificar que o diálogo Game settings abriu",
-      "command": "waitForElementVisible",
-      "target": "css=mat-dialog-container",
-      "targets": [],
-      "value": "10000"
-    }, {
-      "id": "81f1971b-cf3e-4914-9be1-818bb7ffaf7a",
-      "comment": "esperar pelo diálogo Game settings",
-      "command": "waitForElementVisible",
-      "target": "css=mat-dialog-container",
-      "targets": [],
-      "value": "10000"
-    }, {
-      "id": "a68e17ae-13bf-41ed-a963-8c864b99d3af",
-      "comment": "verificar se o tempo ainda não é ilimitado",
-      "command": "executeScript",
-      "target": "return Array.from(document.querySelectorAll('mat-dialog-container button')).some(function (b) { return b.innerText.trim() === 'Set unlimited time'; })",
-      "targets": [],
-      "value": "temBotao"
-    }, {
-      "id": "ba0a238e-7f88-486d-94b4-924d3038d4e9",
-      "comment": "o botão só aparece se o tempo ainda não for ilimitado",
-      "command": "if",
-      "target": "${temBotao}",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "e05fcdcb-e4d6-4eff-bb7b-6af03644a39d",
-      "comment": "ativar o tempo ilimitado",
-      "command": "click",
-      "target": "xpath=//button[normalize-space()='Set unlimited time']",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "538cc149-451f-43e1-b4f9-bd539180381a",
-      "comment": "",
-      "command": "end",
-      "target": "",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "f12760b7-af6b-454e-b255-c290ff1311b8",
-      "comment": "verificar que o tempo por turno ficou ilimitado",
-      "command": "assertText",
-      "target": "xpath=//mat-dialog-container//*[contains(normalize-space(.),'Time per turn:') and not(*[contains(normalize-space(.),'Time per turn:')])]",
-      "targets": [],
-      "value": "Time per turn: Unlimited"
-    }, {
-      "id": "e5a975d7-cfd6-46db-bcbe-b6cb091a7ad1",
-      "comment": "guardar as definições",
-      "command": "click",
-      "target": "xpath=//button[contains(.,'Save settings')]",
-      "targets": [],
-      "value": ""
-    }]
-  }, {
-    "id": "ac8ee7ed-f2bf-4a52-9128-c1381d6f894e",
-    "name": "UserStoryTest10",
-    "commands": [{
-      "id": "58426863-2a04-4b2a-b7fa-64e30d6b1825",
-      "comment": "abrir a página do jogo Battleship",
-      "command": "open",
-      "target": "/en/battleship",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "e011201d-9219-4386-9c90-ad7c1d5a5591",
-      "comment": "maximizar a janela",
-      "command": "setWindowSize",
-      "target": "1920x1080",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "4f50fc5f-874b-4e23-a595-fa79591c7c5e",
-      "comment": "esperar que o diálogo de cookies possa aparecer",
-      "command": "pause",
-      "target": "3000",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "baa6bc99-a585-4811-a5f9-303d2738cf51",
-      "comment": "verificar se o diálogo de cookies apareceu",
-      "command": "executeScript",
-      "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
-      "targets": [],
-      "value": "temCookies"
-    }, {
-      "id": "67e05a80-811b-49ac-9e33-8198403c19a9",
-      "comment": "se o diálogo apareceu (só na primeira visita)",
-      "command": "if",
-      "target": "${temCookies}",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "86030a22-30f4-4aaa-b5f5-42e1ac282885",
-      "comment": "recusar os cookies não essenciais",
-      "command": "click",
-      "target": "css=button.fc-cta-do-not-consent",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "34eff33c-4037-49f0-826b-7784af445063",
-      "comment": "",
-      "command": "end",
-      "target": "",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "bba58a1f-ce87-4a53-8c0b-2456e6da7c39",
-      "comment": "abrir as definições do Play vs robot (engrenagem)",
-      "command": "click",
-      "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]//button[.//*[@data-icon='gear']]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "3bac71b7-f78c-498c-9cbd-2894e65e65ec",
-      "comment": "esperar pelo diálogo Game settings",
-      "command": "waitForElementVisible",
-      "target": "css=mat-dialog-container",
-      "targets": [],
-      "value": "10000"
-    }, {
-      "id": "6b866cb2-d130-4bfb-9fb8-809494ca94c0",
-      "comment": "verificar se o tempo ainda não é ilimitado",
-      "command": "executeScript",
-      "target": "return Array.from(document.querySelectorAll('mat-dialog-container button')).some(function (b) { return b.innerText.trim() === 'Set unlimited time'; })",
-      "targets": [],
-      "value": "temBotao"
-    }, {
-      "id": "18825a5f-f403-48fc-9d25-cbb67e4b8562",
-      "comment": "o botão só aparece se o tempo ainda não for ilimitado",
-      "command": "if",
-      "target": "${temBotao}",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "c9b18c3e-979e-41a8-8891-6202654bb5cf",
-      "comment": "ativar o tempo ilimitado",
-      "command": "click",
-      "target": "xpath=//button[normalize-space()='Set unlimited time']",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "970b82bf-5384-4a93-a09c-3e657a255337",
-      "comment": "",
-      "command": "end",
-      "target": "",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "bd2d2afd-286f-4693-bb26-14d0d37ded6b",
-      "comment": "guardar as definições",
-      "command": "click",
-      "target": "xpath=//button[contains(.,'Save settings')]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "e2f14261-ae30-4b17-a088-68eeb4f62ca4",
-      "comment": "iniciar uma partida contra o robot",
+      "id": "108",
+      "comment": "abrir diálogo de nickname ao iniciar partida vs robot",
       "command": "click",
       "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]",
       "targets": [],
       "value": ""
     }, {
-      "id": "b28c03b8-87b5-4b63-9dd7-e47937a13f30",
-      "comment": "esperar que o pedido de nickname possa aparecer",
+      "id": "109",
+      "comment": "esperar pelo campo de nickname",
       "command": "pause",
-      "target": "3000",
+      "target": "2000",
       "targets": [],
       "value": ""
     }, {
-      "id": "fc848d41-ebfa-46d5-8473-d6541c14e5af",
-      "comment": "verificar se o site pede um nickname",
+      "id": "110",
+      "comment": "verificar se o site pede nickname",
       "command": "executeScript",
       "target": "return document.querySelector(\"input[formcontrolname='username']\") !== null",
       "targets": [],
       "value": "pedeNick"
     }, {
-      "id": "a42d53c4-c71a-48ea-a9c1-b81b02c67d75",
-      "comment": "se pedir o nickname (só na primeira partida)",
+      "id": "111",
+      "comment": "se pedir nickname",
       "command": "if",
       "target": "${pedeNick}",
       "targets": [],
       "value": ""
     }, {
-      "id": "591c4197-0328-4e30-a50f-373180dbade7",
-      "comment": "escrever o nickname (o comando type do Selenium IDE não funciona no Firefox atual)",
+      "id": "112",
+      "comment": "introduzir o nickname do jogador",
       "command": "executeScript",
-      "target": "var e = document.querySelector(\"input[formcontrolname='username']\"); e.focus(); e.value = 'Goncalo122652'; e.dispatchEvent(new Event('input', { bubbles: true }));",
+      "target": "var e = document.querySelector(\"input[formcontrolname='username']\"); e.focus(); e.value = 'Jogador122650'; e.dispatchEvent(new Event('input', { bubbles: true }));",
       "targets": [],
       "value": ""
     }, {
-      "id": "6199eefa-0c1f-4e56-9534-ef6b176b1e95",
+      "id": "113",
       "comment": "confirmar o nickname",
       "command": "click",
       "target": "xpath=//button[normalize-space()='Continue']",
       "targets": [],
       "value": ""
     }, {
-      "id": "978fb215-6d10-45c6-95d2-49e9e87774c9",
+      "id": "114",
       "comment": "",
       "command": "end",
       "target": "",
       "targets": [],
       "value": ""
     }, {
-      "id": "c26fbd6f-fa3b-4f36-8770-916e2c6170f9",
-      "comment": "esperar pelo tabuleiro do adversário",
+      "id": "115",
+      "comment": "verificar que entrou na sala de jogo",
       "command": "waitForElementVisible",
       "target": "css=.opponent app-battleship-board",
       "targets": [],
       "value": "30000"
-    }, {
-      "id": "06e0c3d8-4cdc-4178-927f-d4aa1ce40cab",
-      "comment": "esperar pela nossa vez de jogar",
-      "command": "waitForElementPresent",
-      "target": "css=div.opponent:not(.disable)",
-      "targets": [],
-      "value": "60000"
-    }, {
-      "id": "6940cfde-ab46-4eb7-8b6f-8bbe312267e2",
-      "comment": "disparar sobre a célula da linha 5, coluna 5 do adversário",
-      "command": "click",
-      "target": "css=.opponent app-battleship-board td.cell-4-4",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "8f0c9c02-51e7-4818-86cc-7a4fd7748753",
-      "comment": "verificar que o tiro ficou registado (água ou acerto)",
-      "command": "waitForElementPresent",
-      "target": "css=.opponent app-battleship-board td.cell-4-4 .no-hit, .opponent app-battleship-board td.cell-4-4 .hit",
-      "targets": [],
-      "value": "10000"
     }]
   }, {
-    "id": "28b5c6f4-d0bc-4907-98d3-e419f03b1bdc",
-    "name": "UserStoryTest11",
+    "id": "us2-122650",
+    "name": "UserStoryTest2",
     "commands": [{
-      "id": "58426863-2a04-4b2a-b7fa-64e30d6b1825",
+      "id": "201",
       "comment": "abrir a página do jogo Battleship",
       "command": "open",
       "target": "/en/battleship",
       "targets": [],
       "value": ""
     }, {
-      "id": "e011201d-9219-4386-9c90-ad7c1d5a5591",
+      "id": "202",
       "comment": "maximizar a janela",
       "command": "setWindowSize",
       "target": "1920x1080",
       "targets": [],
       "value": ""
     }, {
-      "id": "f53b4dfe-477c-44c4-80f7-67e7597763f4",
+      "id": "203",
       "comment": "esperar que o diálogo de cookies possa aparecer",
       "command": "pause",
       "target": "3000",
       "targets": [],
       "value": ""
     }, {
-      "id": "70355140-dbf9-4bc2-a6dd-43d2a6ff63a9",
+      "id": "204",
       "comment": "verificar se o diálogo de cookies apareceu",
       "command": "executeScript",
       "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
       "targets": [],
       "value": "temCookies"
     }, {
-      "id": "903a666f-c518-49c0-bd54-a772521e5e19",
-      "comment": "se o diálogo apareceu (só na primeira visita)",
+      "id": "205",
+      "comment": "",
       "command": "if",
       "target": "${temCookies}",
       "targets": [],
       "value": ""
     }, {
-      "id": "b3a37d02-e5c5-4a1b-8bf1-9bca21113140",
-      "comment": "recusar os cookies não essenciais",
+      "id": "206",
+      "comment": "recusar cookies",
       "command": "click",
       "target": "css=button.fc-cta-do-not-consent",
       "targets": [],
       "value": ""
     }, {
-      "id": "18d74bd0-7ad4-4195-8ad1-d1dfcbc36ac4",
+      "id": "207",
       "comment": "",
       "command": "end",
       "target": "",
       "targets": [],
       "value": ""
     }, {
-      "id": "bba58a1f-ce87-4a53-8c0b-2456e6da7c39",
-      "comment": "abrir as definições do Play vs robot (engrenagem)",
-      "command": "click",
-      "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]//button[.//*[@data-icon='gear']]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "59172a1c-9ef1-4f68-8fdc-ee6001626e87",
-      "comment": "esperar pelo diálogo Game settings",
-      "command": "waitForElementVisible",
-      "target": "css=mat-dialog-container",
-      "targets": [],
-      "value": "10000"
-    }, {
-      "id": "4ee7ddef-9fdd-4b5f-851e-839124c531cd",
-      "comment": "verificar se o tempo ainda não é ilimitado",
-      "command": "executeScript",
-      "target": "return Array.from(document.querySelectorAll('mat-dialog-container button')).some(function (b) { return b.innerText.trim() === 'Set unlimited time'; })",
-      "targets": [],
-      "value": "temBotao"
-    }, {
-      "id": "08206804-9038-45b4-8603-1938bed10e2b",
-      "comment": "o botão só aparece se o tempo ainda não for ilimitado",
-      "command": "if",
-      "target": "${temBotao}",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "c9b18c3e-979e-41a8-8891-6202654bb5cf",
-      "comment": "ativar o tempo ilimitado",
-      "command": "click",
-      "target": "xpath=//button[normalize-space()='Set unlimited time']",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "bb02864e-8635-47c1-b3ac-625d724f5ee5",
-      "comment": "",
-      "command": "end",
-      "target": "",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "bd2d2afd-286f-4693-bb26-14d0d37ded6b",
-      "comment": "guardar as definições",
-      "command": "click",
-      "target": "xpath=//button[contains(.,'Save settings')]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "e2f14261-ae30-4b17-a088-68eeb4f62ca4",
-      "comment": "iniciar uma partida contra o robot",
+      "id": "208",
+      "comment": "clicar em Play vs robot",
       "command": "click",
       "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]",
       "targets": [],
       "value": ""
     }, {
-      "id": "b69a27b9-2330-422a-bdc6-dc0020c8baad",
+      "id": "209",
       "comment": "esperar que o pedido de nickname possa aparecer",
       "command": "pause",
-      "target": "3000",
+      "target": "2000",
       "targets": [],
       "value": ""
     }, {
-      "id": "45353853-2a1c-4ed0-b484-5390613c0eb4",
-      "comment": "verificar se o site pede um nickname",
+      "id": "210",
+      "comment": "verificar se pede nickname",
       "command": "executeScript",
       "target": "return document.querySelector(\"input[formcontrolname='username']\") !== null",
       "targets": [],
       "value": "pedeNick"
     }, {
-      "id": "230f42a4-6c62-4051-8bdb-e4c5572c59fa",
-      "comment": "se pedir o nickname (só na primeira partida)",
+      "id": "211",
+      "comment": "",
       "command": "if",
       "target": "${pedeNick}",
       "targets": [],
       "value": ""
     }, {
-      "id": "1328524d-65c0-453f-b22b-dd5774bed819",
-      "comment": "escrever o nickname (o comando type do Selenium IDE não funciona no Firefox atual)",
+      "id": "212",
+      "comment": "escrever nickname",
       "command": "executeScript",
-      "target": "var e = document.querySelector(\"input[formcontrolname='username']\"); e.focus(); e.value = 'Goncalo122652'; e.dispatchEvent(new Event('input', { bubbles: true }));",
+      "target": "var e = document.querySelector(\"input[formcontrolname='username']\"); e.focus(); e.value = 'Jogador122650'; e.dispatchEvent(new Event('input', { bubbles: true }));",
       "targets": [],
       "value": ""
     }, {
-      "id": "f240ba7f-9d9a-4e0d-b27c-e253347b02aa",
-      "comment": "confirmar o nickname",
+      "id": "213",
+      "comment": "confirmar nickname",
       "command": "click",
       "target": "xpath=//button[normalize-space()='Continue']",
       "targets": [],
       "value": ""
     }, {
-      "id": "345715be-b7a2-4498-bcb1-1d3a08552438",
+      "id": "214",
       "comment": "",
       "command": "end",
       "target": "",
       "targets": [],
       "value": ""
     }, {
-      "id": "c26fbd6f-fa3b-4f36-8770-916e2c6170f9",
-      "comment": "esperar pelo tabuleiro do adversário",
+      "id": "215",
+      "comment": "verificar que o tabuleiro contra o robot está visível",
       "command": "waitForElementVisible",
       "target": "css=.opponent app-battleship-board",
       "targets": [],
       "value": "30000"
     }, {
-      "id": "ec00a449-c1f0-434a-8cde-980ad6bf4407",
-      "comment": "contador de tiros",
-      "command": "store",
-      "target": "0",
-      "targets": [],
-      "value": "tiros"
-    }, {
-      "id": "8d554465-bb83-4dba-bd1f-64a698f9d4ac",
-      "comment": "contador de voltas do ciclo (para nunca ficar preso)",
-      "command": "store",
-      "target": "0",
-      "targets": [],
-      "value": "voltas"
-    }, {
-      "id": "9f8c07dc-c08b-4655-8a0d-d6248af8618c",
-      "comment": "continuar enquanto nenhum navio estiver afundado",
-      "command": "executeScript",
-      "target": "var afundado=document.querySelector('.opponent app-battleship-board .hit.is-destroyed')!==null;var fim=/You won!|You lost!/.test(document.body.innerText);return !afundado && !fim && Number(${tiros}) < 100 && Number(${voltas}) < 600;",
-      "targets": [],
-      "value": "continuar"
-    }, {
-      "id": "91a7d3f9-8ccd-48ca-b11a-ab44dfe806c8",
-      "comment": "disparar até afundar um navio (máximo 100 tiros)",
-      "command": "while",
-      "target": "${continuar}",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "57aa6de2-1d0d-4eb6-a754-27772803c63e",
-      "comment": "verificar se é a nossa vez de jogar",
-      "command": "executeScript",
-      "target": "return document.querySelector('div.opponent:not(.disable)') !== null",
-      "targets": [],
-      "value": "minhaVez"
-    }, {
-      "id": "290aa544-263e-4f08-a67a-808e2d27ca70",
-      "comment": "se for a nossa vez, dispara",
-      "command": "if",
-      "target": "${minhaVez}",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "a8342a61-aff3-49d3-bd7e-26ecc9b7553f",
-      "comment": "escolher a célula: vizinha de um acerto ou, senão, a próxima em xadrez",
-      "command": "executeScript",
-      "target": "var B='.opponent app-battleship-board td.cell-';function shot(r,c){return document.querySelector(B+r+'-'+c+' .no-hit, '+B+r+'-'+c+' .hit')!==null;}var hits=document.querySelectorAll('.opponent app-battleship-board td');for(var i=0;i<hits.length;i++){if(!hits[i].querySelector('.hit.fire')){continue;}var p=hits[i].className.split(' ')[0].split('-'),r=+p[1],c=+p[2];var n=[[r,c+1],[r,c-1],[r+1,c],[r-1,c]];for(var j=0;j<4;j++){var a=n[j][0],b=n[j][1];if(a>=0&&a<10&&b>=0&&b<10&&!shot(a,b)){return B+a+'-'+b;}}}for(var par=0;par<2;par++){for(var r2=0;r2<10;r2++){for(var c2=0;c2<10;c2++){if((r2+c2)%2===par&&!shot(r2,c2)){return B+r2+'-'+c2;}}}}return '';",
-      "targets": [],
-      "value": "celula"
-    }, {
-      "id": "c8e14242-fc8d-486b-9356-90bca8ab8ad9",
-      "comment": "disparar sobre a célula escolhida (clique na célula)",
-      "command": "executeScript",
-      "target": "var cel=document.querySelector(${celula});cel.scrollIntoView({block:'center'});cel.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "6e134dde-a130-4cc6-8141-ea6034c221ea",
-      "comment": "esperar pela animação do tiro",
-      "command": "pause",
-      "target": "1500",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "ceec9384-8907-4bbd-bbca-937dbf646cc3",
-      "comment": "contar o tiro",
-      "command": "executeScript",
-      "target": "return Number(${tiros}) + 1",
-      "targets": [],
-      "value": "tiros"
-    }, {
-      "id": "5fe466cc-33d0-4215-98c0-33d14d07e107",
-      "comment": "se for a vez do robot",
-      "command": "else",
-      "target": "",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "77e6e62b-04c9-4d10-a5b4-26c8cb276f0a",
-      "comment": "esperar que o robot jogue",
-      "command": "pause",
-      "target": "1000",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "e73f6609-7053-4a4a-9fea-06b60a78d01d",
-      "comment": "",
-      "command": "end",
-      "target": "",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "6a0c46df-1c4d-4283-be47-447c9eab8aa8",
-      "comment": "contar a volta do ciclo",
-      "command": "executeScript",
-      "target": "return Number(${voltas}) + 1",
-      "targets": [],
-      "value": "voltas"
-    }, {
-      "id": "6cc241d7-25fd-4490-a268-3e7138394cb7",
-      "comment": "verificar se já afundou um navio",
-      "command": "executeScript",
-      "target": "var afundado=document.querySelector('.opponent app-battleship-board .hit.is-destroyed')!==null;var fim=/You won!|You lost!/.test(document.body.innerText);return !afundado && !fim && Number(${tiros}) < 100 && Number(${voltas}) < 600;",
-      "targets": [],
-      "value": "continuar"
-    }, {
-      "id": "1b748d23-629c-4163-84ad-fc2ff1bc208a",
-      "comment": "",
-      "command": "end",
-      "target": "",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "98ab38e7-799e-4055-b02a-d731a82f2968",
-      "comment": "verificar que há um navio marcado como afundado (caveira)",
+      "id": "216",
+      "comment": "confirmar presença do tabuleiro",
       "command": "assertElementPresent",
-      "target": "css=.opponent app-battleship-board .hit.is-destroyed",
+      "target": "css=.opponent app-battleship-board",
       "targets": [],
       "value": ""
     }]
   }, {
-    "id": "3bc0b7b6-f23e-4d09-94b8-0efbf9181184",
-    "name": "UserStoryTest12",
+    "id": "us3-122650",
+    "name": "UserStoryTest3",
     "commands": [{
-      "id": "58426863-2a04-4b2a-b7fa-64e30d6b1825",
+      "id": "301",
       "comment": "abrir a página do jogo Battleship",
       "command": "open",
       "target": "/en/battleship",
       "targets": [],
       "value": ""
     }, {
-      "id": "e011201d-9219-4386-9c90-ad7c1d5a5591",
+      "id": "302",
       "comment": "maximizar a janela",
       "command": "setWindowSize",
       "target": "1920x1080",
       "targets": [],
       "value": ""
     }, {
-      "id": "d7b5b246-6443-445b-ae27-28a7dc892db9",
+      "id": "303",
       "comment": "esperar que o diálogo de cookies possa aparecer",
       "command": "pause",
       "target": "3000",
       "targets": [],
       "value": ""
     }, {
-      "id": "1a1a8dc0-2eb9-4f22-88d4-47c01857c071",
+      "id": "304",
       "comment": "verificar se o diálogo de cookies apareceu",
       "command": "executeScript",
       "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
       "targets": [],
       "value": "temCookies"
     }, {
-      "id": "64f08300-8bde-438e-b0d9-2e6a1b9f79d1",
-      "comment": "se o diálogo apareceu (só na primeira visita)",
+      "id": "305",
+      "comment": "",
       "command": "if",
       "target": "${temCookies}",
       "targets": [],
       "value": ""
     }, {
-      "id": "d70f763c-304c-4be0-8d4f-4ecb3a289954",
-      "comment": "recusar os cookies não essenciais",
+      "id": "306",
+      "comment": "recusar cookies",
       "command": "click",
       "target": "css=button.fc-cta-do-not-consent",
       "targets": [],
       "value": ""
     }, {
-      "id": "2bb2cad7-a890-41ee-b529-aaa33d884b0a",
+      "id": "307",
       "comment": "",
       "command": "end",
       "target": "",
       "targets": [],
       "value": ""
     }, {
-      "id": "bba58a1f-ce87-4a53-8c0b-2456e6da7c39",
-      "comment": "abrir as definições do Play vs robot (engrenagem)",
+      "id": "308",
+      "comment": "clicar em Play online para procurar adversário aleatório",
       "command": "click",
-      "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]//button[.//*[@data-icon='gear']]",
+      "target": "xpath=//button[contains(.,'Play online')]",
       "targets": [],
       "value": ""
     }, {
-      "id": "f6e6d72b-e9a7-4ce4-9fbb-0353ee0f0d6c",
-      "comment": "esperar pelo diálogo Game settings",
-      "command": "waitForElementVisible",
-      "target": "css=mat-dialog-container",
-      "targets": [],
-      "value": "10000"
-    }, {
-      "id": "2e97739f-4923-4a6a-bbb5-41f5969b60fe",
-      "comment": "verificar se o tempo ainda não é ilimitado",
-      "command": "executeScript",
-      "target": "return Array.from(document.querySelectorAll('mat-dialog-container button')).some(function (b) { return b.innerText.trim() === 'Set unlimited time'; })",
-      "targets": [],
-      "value": "temBotao"
-    }, {
-      "id": "1c8c6f88-2a7a-49a7-9d77-917c6b5b5b2d",
-      "comment": "o botão só aparece se o tempo ainda não for ilimitado",
-      "command": "if",
-      "target": "${temBotao}",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "c9b18c3e-979e-41a8-8891-6202654bb5cf",
-      "comment": "ativar o tempo ilimitado",
-      "command": "click",
-      "target": "xpath=//button[normalize-space()='Set unlimited time']",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "798c6bd1-5fac-408f-a6bd-474e0cc5ab01",
-      "comment": "",
-      "command": "end",
-      "target": "",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "bd2d2afd-286f-4693-bb26-14d0d37ded6b",
-      "comment": "guardar as definições",
-      "command": "click",
-      "target": "xpath=//button[contains(.,'Save settings')]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "e2f14261-ae30-4b17-a088-68eeb4f62ca4",
-      "comment": "iniciar uma partida contra o robot",
-      "command": "click",
-      "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play vs robot')]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "aae2cdb2-78c5-4429-8a2d-2bae873ae201",
+      "id": "309",
       "comment": "esperar que o pedido de nickname possa aparecer",
       "command": "pause",
-      "target": "3000",
+      "target": "2000",
       "targets": [],
       "value": ""
     }, {
-      "id": "8c234a0d-b95f-4eae-8f37-2a2cf06288d9",
-      "comment": "verificar se o site pede um nickname",
+      "id": "310",
+      "comment": "verificar se pede nickname",
       "command": "executeScript",
       "target": "return document.querySelector(\"input[formcontrolname='username']\") !== null",
       "targets": [],
       "value": "pedeNick"
     }, {
-      "id": "ef2665ba-8f75-4e5a-946a-ad40019c19e3",
-      "comment": "se pedir o nickname (só na primeira partida)",
+      "id": "311",
+      "comment": "",
       "command": "if",
       "target": "${pedeNick}",
       "targets": [],
       "value": ""
     }, {
-      "id": "edd873a4-48b0-49c9-a38d-36b9d5a127e9",
-      "comment": "escrever o nickname (o comando type do Selenium IDE não funciona no Firefox atual)",
+      "id": "312",
+      "comment": "escrever nickname",
       "command": "executeScript",
-      "target": "var e = document.querySelector(\"input[formcontrolname='username']\"); e.focus(); e.value = 'Goncalo122652'; e.dispatchEvent(new Event('input', { bubbles: true }));",
+      "target": "var e = document.querySelector(\"input[formcontrolname='username']\"); e.focus(); e.value = 'Jogador122650'; e.dispatchEvent(new Event('input', { bubbles: true }));",
       "targets": [],
       "value": ""
     }, {
-      "id": "49245231-f5da-4264-8a7a-512dc146d0fb",
-      "comment": "confirmar o nickname",
+      "id": "313",
+      "comment": "confirmar nickname",
       "command": "click",
       "target": "xpath=//button[normalize-space()='Continue']",
       "targets": [],
       "value": ""
     }, {
-      "id": "4659410f-3ab6-42d3-a933-aa92e357118d",
+      "id": "314",
       "comment": "",
       "command": "end",
       "target": "",
       "targets": [],
       "value": ""
     }, {
-      "id": "c26fbd6f-fa3b-4f36-8770-916e2c6170f9",
-      "comment": "esperar pelo tabuleiro do adversário",
+      "id": "315",
+      "comment": "verificar indicador de procura de jogador ou sala",
       "command": "waitForElementVisible",
-      "target": "css=.opponent app-battleship-board",
+      "target": "xpath=//*[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'searching') or normalize-space()='Cancel']",
       "targets": [],
-      "value": "30000"
-    }, {
-      "id": "fdceedfa-059d-41c2-8c11-2ee5ecf54853",
-      "comment": "clicar na caixa do chat",
-      "command": "click",
-      "target": "css=textarea[formcontrolname='message']",
+      "value": "15000"
+    }]
+  }, {
+    "id": "us4-122650",
+    "name": "UserStoryTest4",
+    "commands": [{
+      "id": "401",
+      "comment": "abrir a página do jogo Battleship",
+      "command": "open",
+      "target": "/en/battleship",
       "targets": [],
       "value": ""
     }, {
-      "id": "fda69113-d145-4e97-9a86-fc6bd881938f",
-      "comment": "escrever a mensagem no chat (o comando type do Selenium IDE não funciona no Firefox atual)",
+      "id": "402",
+      "comment": "maximizar a janela",
+      "command": "setWindowSize",
+      "target": "1920x1080",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "403",
+      "comment": "esperar que o diálogo de cookies possa aparecer",
+      "command": "pause",
+      "target": "3000",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "404",
+      "comment": "verificar se o diálogo de cookies apareceu",
       "command": "executeScript",
-      "target": "var e = document.querySelector(\"textarea[formcontrolname='message']\"); e.focus(); e.value = 'Boa sorte!'; e.dispatchEvent(new Event('input', { bubbles: true }));",
+      "target": "return document.querySelector('button.fc-cta-do-not-consent') !== null",
+      "targets": [],
+      "value": "temCookies"
+    }, {
+      "id": "405",
+      "comment": "",
+      "command": "if",
+      "target": "${temCookies}",
       "targets": [],
       "value": ""
     }, {
-      "id": "a2ac17d5-ee1e-4ff0-ab44-2da17e5495db",
-      "comment": "enviar a mensagem",
+      "id": "406",
+      "comment": "recusar cookies",
       "command": "click",
-      "target": "css=button[aria-label='Send message']",
+      "target": "css=button.fc-cta-do-not-consent",
       "targets": [],
       "value": ""
     }, {
-      "id": "a102390c-1d24-4b78-b58a-db4b70a8bdc0",
-      "comment": "verificar que a mensagem aparece na conversa",
-      "command": "waitForElementPresent",
-      "target": "xpath=//app-chat//*[contains(@class,'message-container')]//*[contains(text(),'Boa sorte!')]",
+      "id": "407",
+      "comment": "",
+      "command": "end",
+      "target": "",
       "targets": [],
-      "value": "10000"
+      "value": ""
+    }, {
+      "id": "408",
+      "comment": "clicar em Play with a friend para criar sala privada",
+      "command": "click",
+      "target": "xpath=//button[contains(@class,'btn-lg') and contains(.,'Play with a friend')]",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "409",
+      "comment": "esperar que o pedido de nickname possa aparecer",
+      "command": "pause",
+      "target": "2000",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "410",
+      "comment": "verificar se pede nickname",
+      "command": "executeScript",
+      "target": "return document.querySelector(\"input[formcontrolname='username']\") !== null",
+      "targets": [],
+      "value": "pedeNick"
+    }, {
+      "id": "411",
+      "comment": "",
+      "command": "if",
+      "target": "${pedeNick}",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "412",
+      "comment": "escrever nickname",
+      "command": "executeScript",
+      "target": "var e = document.querySelector(\"input[formcontrolname='username']\"); e.focus(); e.value = 'Jogador122650'; e.dispatchEvent(new Event('input', { bubbles: true }));",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "413",
+      "comment": "confirmar nickname",
+      "command": "click",
+      "target": "xpath=//button[normalize-space()='Continue']",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "414",
+      "comment": "",
+      "command": "end",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "415",
+      "comment": "verificar que a sala privada ou link de convite foi gerado",
+      "command": "waitForElementVisible",
+      "target": "css=mat-dialog-container input[readonly], input[value*='papergames.io'], .opponent app-battleship-board",
+      "targets": [],
+      "value": "15000"
     }]
   }],
   "suites": [{
-    "id": "8da74feb-1384-41ff-9636-26e4ad7e9bc0",
-    "name": "TestSuite_122652",
+    "id": "suite-122650",
+    "name": "TestSuite_122650",
     "persistSession": false,
     "parallel": false,
     "timeout": 300,
-    "tests": ["feb3fb2d-82f7-4eaf-8ca1-4c78d9a2effe", "ac8ee7ed-f2bf-4a52-9128-c1381d6f894e", "28b5c6f4-d0bc-4907-98d3-e419f03b1bdc", "3bc0b7b6-f23e-4d09-94b8-0efbf9181184"]
+    "tests": ["us1-122650", "us2-122650", "us3-122650", "us4-122650"]
   }],
   "urls": ["https://papergames.io/"],
   "plugins": []
